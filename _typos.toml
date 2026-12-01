@@ -1,2 +1,4 @@
 [files]
-extend-exclude = ["pnpm-lock.yaml", "force-app/**"]
+# *.lock / .mise/: generated, integrity-checked files — a spell-fix there
+# (e.g. devlop -> develop) breaks the checksums recorded in mise.lock.
+extend-exclude = ["pnpm-lock.yaml", "force-app/**", "*.lock", ".mise/"]

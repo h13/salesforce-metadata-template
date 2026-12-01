@@ -11,26 +11,14 @@ permissions:
 
 jobs:
   check:
-    uses: h13/.github/.github/workflows/ci-node.yml@45ae44352fb1132ea3d2d09a7db128532062491f # v1
+    uses: h13/.github/.github/workflows/ci-node.yml@d43cf0b8f70c16fe84e1f26c5851c12bf3252155 # main
 
   code-analysis:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
-
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with:
-          node-version: '26'
-          cache: pnpm
-
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
-        with:
-          java-version: '>=11'
-          distribution: 'zulu'
-
-      - run: pnpm install --frozen-lockfile
+      - uses: h13/.github/actions/setup-toolchain@d43cf0b8f70c16fe84e1f26c5851c12bf3252155 # main
 
       - name: Run Salesforce Code Analyzer
         id: run-code-analyzer
@@ -58,14 +46,7 @@ jobs:
           # may not contain
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
-
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with:
-          node-version: '26'
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
+      - uses: h13/.github/actions/setup-toolchain@d43cf0b8f70c16fe84e1f26c5851c12bf3252155 # main
 
       # Deletions in this PR must be validated too: generate
       # destructiveChanges.xml against the merge base (docs: issue #62)

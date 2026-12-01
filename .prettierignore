@@ -22,3 +22,7 @@
 # add here survive template sync.
 #   Directory-type resource: force-app/main/default/staticresources/<name>/**
 #   Single-file resource:    force-app/main/default/staticresources/<name>.js
+
+# Generated, integrity-checked files (checksummed in mise.lock)
+.mise/
+*.lock

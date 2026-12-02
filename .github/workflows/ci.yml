@@ -6,8 +6,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
-  actions: read
 
 jobs:
   check:
@@ -15,6 +13,11 @@ jobs:
 
   code-analysis:
     runs-on: ubuntu-latest
+    # run-code-analyzer uploads artifacts and annotates the PR
+    permissions:
+      contents: read
+      pull-requests: write
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -118,3 +121,6 @@ jobs:
 
   actionlint:
     uses: h13/.github/.github/workflows/ci-actionlint.yml@c807de1510e8d223f352555ddcbf6a1a78fe51eb # v3.1.0
+
+  zizmor:
+    uses: h13/.github/.github/workflows/ci-zizmor.yml@c807de1510e8d223f352555ddcbf6a1a78fe51eb # v3.1.0

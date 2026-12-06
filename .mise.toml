@@ -4,5 +4,5 @@ lockfile = true
 [tools]
 # pnpm's authoritative pin is packageManager in package.json.
 node = "26.13.1"
-pnpm = "12.23.0"
+pnpm = "12.24.0"
 java = "temurin-25"

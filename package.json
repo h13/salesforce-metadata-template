@@ -18,7 +18,7 @@
     "validate": "bash scripts/validate.sh"
   },
   "devDependencies": {
-    "@salesforce/cli": "2.159.7",
+    "@salesforce/cli": "2.160.6",
     "oxfmt": "0.78.0",
     "oxlint": "1.93.0",
     "prettier": "3.10.1",

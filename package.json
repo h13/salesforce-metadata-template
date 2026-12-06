@@ -19,8 +19,8 @@
   },
   "devDependencies": {
     "@salesforce/cli": "2.160.6",
-    "oxfmt": "0.78.0",
-    "oxlint": "1.93.0",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
     "prettier": "3.10.1",
     "prettier-plugin-apex": "2.4.0",
     "sfdx-git-delta": "6.45.1"
